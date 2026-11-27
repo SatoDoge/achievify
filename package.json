@@ -1,0 +1,31 @@
+{
+  "name": "achievify",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-bootstrap.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-bootstrap.mjs",
+    "build": "vite build",
+    "preview": "npm run build && vite preview",
+    "test": "vitest run",
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json",
+    "deploy": "npm run build && wrangler deploy",
+    "generate:font": "node scripts/subset-font.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.15.2",
+    "@cloudflare/workers-types": "^4.20251121.1",
+    "subset-font": "^2.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^4.0.14",
+    "wrangler": "^4.50.0"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "bootstrap": "^5.3.8",
+    "fflate": "^0.8.3"
+  }
+}

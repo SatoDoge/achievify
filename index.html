@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Achievify</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/NotoSansJP-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/bootstrap.min.css" />
+  </head>
+  <body>
+    <nav class="navbar bg-body-tertiary border-bottom">
+      <div class="container">
+        <span class="navbar-brand mb-0 h1">Achievify</span>
+      </div>
+    </nav>
+    <main class="container py-4">
+      <div id="banner" class="alert alert-warning" role="alert" hidden></div>
+      <div class="row g-4">
+        <div class="col-lg-5 order-2 order-lg-1">
+          <form id="editor" class="card" novalidate>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label" for="title">タイトル</label>
+                <input id="title" class="form-control" name="title" maxlength="30" autocomplete="off" required />
+                <div id="title-count" class="form-text"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="description">説明</label>
+                <textarea id="description" class="form-control" name="description" maxlength="80" rows="3" required></textarea>
+                <div id="description-count" class="form-text"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" id="icon-label" for="icon-search">アイコン</label>
+                <input id="icon-search" class="form-control mb-2" type="search" placeholder="検索" aria-label="アイコンを検索" />
+                <div id="icon-grid" class="icon-grid" role="group" aria-labelledby="icon-label"></div>
+                <p id="icon-empty" class="form-text" hidden>見つかりません</p>
+              </div>
+              <div class="mb-3">
+                <div class="form-label" id="rarity-label">レアリティ</div>
+                <div id="rarity" class="d-flex flex-wrap gap-2" role="radiogroup" aria-labelledby="rarity-label">
+                  <button type="button" class="btn btn-outline-secondary" role="radio" data-rarity="normal">通常</button>
+                  <button type="button" class="btn btn-outline-secondary" role="radio" data-rarity="rare">レア</button>
+                  <button type="button" class="btn btn-outline-secondary" role="radio" data-rarity="epic">エピック</button>
+                  <button type="button" class="btn btn-outline-secondary" role="radio" data-rarity="legendary">レジェンダリー</button>
+                </div>
+              </div>
+              <button type="button" id="sample" class="btn btn-secondary">サンプル</button>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-7 order-1 order-lg-2">
+          <section class="card" aria-labelledby="preview-heading">
+            <div class="card-header" id="preview-heading">プレビュー</div>
+            <div class="card-body">
+              <div id="preview" class="preview border rounded overflow-hidden"></div>
+              <div class="mt-3">
+                <label class="form-label" for="share-url">共有URL</label>
+                <input id="share-url" class="form-control" readonly spellcheck="false" />
+                <div id="share-hint" class="form-text" role="status"></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <button type="button" id="copy" class="btn btn-primary">URLをコピー</button>
+                <a id="x-share" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer">Xに投稿</a>
+                <button type="button" id="png" class="btn btn-outline-secondary">PNGを保存</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>
